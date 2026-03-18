@@ -1,26 +1,39 @@
 import { motion } from "motion/react";
-import VideoPlayer from "./VideoPlayer";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a1a16] snap-start">
-      {/* Video Background Layer */}
-      <div className="absolute inset-0 z-0">
-        <VideoPlayer
-          src="https://stream.mux.com/T6oQJQ02cQ6N01TR6iHwZkKFkbepS34dkkIc9iukgy400g.m3u8"
-          className="w-full h-full object-cover opacity-60 mix-blend-screen"
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black snap-start">
+      {/* 🔱 The 3-Layer Hero Strategy */}
+      
+      {/* Bottom Layer (The Video) */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="absolute inset-0 z-0 bg-black"
+      >
+        {/* 
+          TO USE YOUR UPLOADED VIDEO:
+          1. Open the File Explorer on the left panel.
+          2. Upload your video into the "public" folder.
+          3. Name it "anglerfish.mp4".
+        */}
+        <video
+          src="/anglerfish.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
         />
-        {/* Video Overlay */}
-        <div className="absolute inset-0 bg-[#0a1a16]/60 backdrop-blur-[2px]" />
-        
-        {/* Decorative Gradients */}
-        <div className="absolute top-[-20%] left-[20%] w-[600px] h-[600px] bg-[#FDF1C2]/10 blur-[120px] mix-blend-screen rounded-full pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[20%] w-[500px] h-[500px] bg-[#FFE5E2]/10 blur-[120px] mix-blend-screen rounded-full pointer-events-none" />
-      </div>
+      </motion.div>
 
-      {/* Content Container */}
+      {/* Middle Layer (The "Deep Sea" Filter) */}
+      <div className="absolute inset-0 z-0 bg-[#0a1a16]/70 backdrop-blur-[2px] pointer-events-none" />
+
+      {/* Top Layer (The Content) */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center mt-20 space-y-12 flex flex-col items-center">
         {/* Pre-headline */}
         <motion.div

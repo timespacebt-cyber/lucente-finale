@@ -86,44 +86,64 @@ export default function FunMode() {
           </motion.div>
         </div>
 
-        {/* LlamaIndex 3D Floating Layers Video */}
-        <div className="w-full max-w-5xl mx-auto relative z-30 mt-12 px-6 pointer-events-none">
+        {/* LlamaIndex 3D Floating Layers Video (Overlapping) */}
+        <div className="w-full max-w-2xl mx-auto relative z-30 px-6 pointer-events-none -mb-32 md:-mb-48">
           <video 
             autoPlay 
             loop 
             muted 
             playsInline 
-            className="w-full h-auto object-contain drop-shadow-2xl"
+            className="w-full h-auto object-contain drop-shadow-2xl scale-110"
           >
             <source src="https://www.llamaindex.ai/animations/home-engine.webm" type="video/webm" />
             <source src="https://www.llamaindex.ai/animations/home-engine.mp4" type="video/mp4" />
           </video>
         </div>
-      </section>
 
-      {/* Trust Bar */}
-      <section className="py-12 border-y border-neutral-100 bg-white relative z-20 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8">
-          <span className="text-sm font-bold uppercase tracking-widest text-neutral-400 shrink-0">Expertise in:</span>
-          
-          {/* Marquee Container */}
-          <div className="flex overflow-hidden w-full relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        {/* Gradient Background & Marquees Container */}
+        <div className="w-full relative z-10 overflow-hidden bg-gradient-to-b from-[#7ae8ff] via-[#d98bff] to-[#ffb067] pt-40 md:pt-56 pb-24">
+          {/* Marquees */}
+          <div className="w-full flex flex-col gap-10 relative z-20 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            {/* Row 1: Left to Right */}
             <motion.div 
-              className="flex gap-16 items-center font-bold text-xl md:text-2xl text-neutral-800 opacity-70 grayscale hover:grayscale-0 transition-all duration-500 shrink-0 pr-16"
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{ duration: 20, ease: "linear", repeat: Infinity }}
+              className="flex gap-20 items-center font-bold text-3xl md:text-5xl text-black/80 whitespace-nowrap w-max"
+              animate={{ x: ["-50%", "0%"] }}
+              transition={{ duration: 40, ease: "linear", repeat: Infinity }}
             >
               <span>Adobe Premiere Pro</span>
               <span>After Effects</span>
               <span>DaVinci Resolve</span>
-              <span>Shopify</span>
-              <span>Webflow</span>
+              <span>Final Cut Pro</span>
+              <span>Avid Media Composer</span>
+              <span>Sony Vegas Pro</span>
               {/* Duplicate for seamless loop */}
               <span>Adobe Premiere Pro</span>
               <span>After Effects</span>
               <span>DaVinci Resolve</span>
-              <span>Shopify</span>
-              <span>Webflow</span>
+              <span>Final Cut Pro</span>
+              <span>Avid Media Composer</span>
+              <span>Sony Vegas Pro</span>
+            </motion.div>
+
+            {/* Row 2: Right to Left */}
+            <motion.div 
+              className="flex gap-20 items-center font-bold text-3xl md:text-5xl text-black/80 whitespace-nowrap w-max"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 45, ease: "linear", repeat: Infinity }}
+            >
+              <span>Photoshop</span>
+              <span>Illustrator</span>
+              <span>Lightroom</span>
+              <span>Figma</span>
+              <span>Canva</span>
+              <span>Affinity Photo</span>
+              {/* Duplicate for seamless loop */}
+              <span>Photoshop</span>
+              <span>Illustrator</span>
+              <span>Lightroom</span>
+              <span>Figma</span>
+              <span>Canva</span>
+              <span>Affinity Photo</span>
             </motion.div>
           </div>
         </div>
@@ -171,26 +191,32 @@ export default function FunMode() {
         </div>
 
         {/* Gradient V-Shape */}
-        <div className="relative w-full max-w-7xl mx-auto h-[150px] md:h-[300px] bg-gradient-to-b from-[#7ae8ff] via-[#d98bff] to-[#ffb067] overflow-hidden z-0">
-          <div className="absolute inset-0 flex items-end">
-            {Array.from({ length: 31 }).map((_, i) => {
-              const total = 31;
-              const center = (total - 1) / 2;
-              const distance = Math.abs(i - center);
-              // Edges go up to 100% white, center stays 0% white
-              const targetWhiteHeight = (distance / center) * 100; 
-              
-              // Transform from 0% (full colored rectangle) to targetWhiteHeight% (V-shape)
-              const height = useTransform(scrollYProgress, [0, 1], ["0%", `${targetWhiteHeight}%`]);
+        <div className="relative w-full h-[150px] md:h-[180px] bg-gradient-to-b from-[#7ae8ff] via-[#d98bff] to-[#ffb067] overflow-hidden z-0">
+          <div className="absolute -top-full left-0 w-full h-full flex items-stretch">
+            {/* Left Filler */}
+            <motion.div
+              className="flex-1 bg-white"
+              style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "50%"]) }}
+            />
+            
+            {/* Center 7 Bars */}
+            {[50, 33.33, 16.66, 0, 16.66, 33.33, 50].map((targetY, i) => {
+              const y = useTransform(scrollYProgress, [0, 1], ["0%", `${targetY}%`]);
               
               return (
                 <motion.div 
                   key={i}
-                  className="flex-1 bg-white"
-                  style={{ height }}
+                  className="w-[14vw] sm:w-[80px] shrink-0 bg-white"
+                  style={{ y }}
                 />
               )
             })}
+
+            {/* Right Filler */}
+            <motion.div
+              className="flex-1 bg-white"
+              style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "50%"]) }}
+            />
           </div>
         </div>
       </section>
